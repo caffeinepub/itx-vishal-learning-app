@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0.085 0.025 265;
+    --foreground: 0.97 0.005 265;
+    --card: 0.115 0.025 265;
+    --card-foreground: 0.97 0.005 265;
+    --popover: 0.11 0.025 265;
+    --popover-foreground: 0.97 0.005 265;
+    --primary: 0.58 0.22 255;
+    --primary-foreground: 0.99 0 0;
+    --secondary: 0.18 0.03 265;
+    --secondary-foreground: 0.97 0.005 265;
+    --muted: 0.16 0.015 265;
+    --muted-foreground: 0.58 0.02 265;
+    --accent: 0.62 0.18 200;
+    --accent-foreground: 0.99 0 0;
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.99 0 0;
+    --border: 0.22 0.025 265;
+    --input: 0.22 0.025 265;
+    --ring: 0.58 0.22 255;
+    --radius: 0.75rem;
+    --chart-1: 0.58 0.22 255;
+    --chart-2: 0.62 0.18 200;
+    --chart-3: 0.65 0.2 160;
+    --chart-4: 0.6 0.2 300;
+    --chart-5: 0.65 0.2 50;
+    --sidebar: 0.095 0.025 265;
+    --sidebar-foreground: 0.97 0.005 265;
+    --sidebar-primary: 0.58 0.22 255;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.16 0.03 265;
+    --sidebar-accent-foreground: 0.97 0.005 265;
+    --sidebar-border: 0.22 0.025 265;
+    --sidebar-ring: 0.58 0.22 255;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+  }
+}
+
+@layer utilities {
+  .hero-mesh {
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -20%, oklch(0.58 0.22 255 / 0.25) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 80% 60%, oklch(0.62 0.18 200 / 0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 50% at 20% 80%, oklch(0.58 0.22 255 / 0.1) 0%, transparent 60%),
+      oklch(var(--background));
+  }
+  .grid-pattern {
+    background-image:
+      linear-gradient(oklch(0.22 0.025 265 / 0.4) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(0.22 0.025 265 / 0.4) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .card-glow {
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+  .card-glow:hover {
+    box-shadow: 0 0 0 1px oklch(0.58 0.22 255 / 0.4), 0 8px 32px oklch(0.58 0.22 255 / 0.15);
+    transform: translateY(-2px);
+  }
+  .lesson-active {
+    background: oklch(0.58 0.22 255 / 0.15);
+    border-left: 3px solid oklch(var(--primary));
+  }
+}
